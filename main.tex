@@ -1,0 +1,358 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,caption,placeins,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{
+  pdftitle={Coincidence of random two-dimensional orders: the exponential rate is one},
+  pdfauthor={Yitzchak Shmalo},
+  pdfsubject={Exact exponential rate beta = 1 for the coincidence probability of two independent random two-dimensional orders}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{fact}[theorem]{Classical fact}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Sn}{\mathfrak{S}_n}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+
+\title[Coincidence of random two-dimensional orders]{Coincidence of random two-dimensional orders: the exponential rate is one}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{06A07, 05A16, 60C05}
+\keywords{Random two-dimensional orders, permutation graphs, modular decomposition, transitive orientations, Lagrange inversion}
+
+\begin{document}
+
+\begin{abstract}
+Let $p_n$ be the probability that two independently sampled random two-dimensional partial orders on $n$ labelled elements coincide, where each order is the intersection of two independent uniform linear orders. Answering Subproblem~4 of Aldous and Brightwell (2001), we prove the explicit two-sided estimate $1 \le (n!)^2 p_n \le 6 \exp(4\sqrt{3n})$ for all $n \ge 1$. Consequently $p_n = (1 + o(1))^n / (n!)^2$, establishing that the exponential rate constant exists and equals $\beta = 1$. The proof combines Gallai's classical modular decomposition of permutation graphs with an injective plane-tree encoding and an explicit Lagrange-inversion estimate for trees carrying factorial vertex weights. We also record an exact three-color counting identity, a sharper lower bound $b_n \ge 3 - 3/n!$, and exact finite enumerations through $n = 9$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main result}\label{sec:intro}
+
+Sample $n$ independent uniform points in $[0, 1]^2$ and order them coordinatewise; because coordinates are almost surely distinct, the resulting labelled random two-dimensional partial order (meaning order dimension at most $2$, including chains) has the exact distribution of the intersection $L_1 \cap L_2$ of two independent uniformly random linear orders on $[n] = \{1, \dots, n\}$. Let $p_n$ denote the probability that two independent draws of such a random two-dimensional order coincide on $[n]$, with $p_0 = 1$, and set
+\[
+b_n = (n!)^2 p_n, \qquad a_n = n!\, b_n = (n!)^3 p_n.
+\]
+All partial orders below are strict; adding the diagonal recovers the reflexive convention without changing $p_n$.
+
+Aldous and Brightwell~\cite[Subproblem~4, Section~0.5; Proposition~5, Section~0.6]{AB2001} proved the upper bound $p_n \le (n + 1) 3^n / (n!)^2$ and asked for the exponential rate constant $\beta = \lim_{n \to \infty} b_n^{1/n}$ (if it exists). Winkler~\cite{Winkler1990} established the asymptotic count $N_n \sim (n!)^2 / (2\sqrt{e})$ of labelled two-dimensional orders (see also El-Zahar and Sauer~\cite{ES1988}), which by Cauchy--Schwarz implies $\liminf b_n \ge 2\sqrt{e}$, without controlling the collision second moment $b_n$. Here we determine the exact exponential rate.
+
+\begin{theorem}[Exact exponential coincidence rate]\label{thm:main}
+For every integer $n \ge 1$,
+\begin{equation}\label{eq:main}
+\frac{1}{(n!)^2} \le p_n \le \frac{6 \exp(4\sqrt{3n})}{(n!)^2}.
+\end{equation}
+In particular, $\lim_{n \to \infty} b_n^{1/n} = 1$, so the exponential constant exists and equals $\beta = 1$.
+\end{theorem}
+
+Theorem~\ref{thm:main} resolves the exponential rate $\beta = 1$, while $b_n$ itself does not tend to $1$ (Proposition~\ref{prop:lower} proves $b_n \ge 3 - 3/n!$ for $n \ge 2$). Our proof uses Gallai's classical modular decomposition of comparability and permutation graphs~\cite{Gallai1967,Kelly1985,TMS1976}, in the explicit form formulated by M\"unch, Rutter, and Stumpf~\cite[Section~2 and Proposition~4]{MRS2024}, together with a short elementary Lagrange-inversion upper bound for weighted plane trees. We also connect $a_n$ to three-color transitive colorings~\cite{ABGLMR2025}, whose exact counts through $n = 9$ appear in Berenstein, Greenstein, and Li~\cite[Section~3.3, Table~1]{BGL2026}.
+
+Intuitively, why is $(n!)^2 p_n$ subexponential despite the antichain having $R(P) = n!$ realizers (and despite individual balanced quadruples admitting $\sim 2n^2$ legal one-step insertions)? By relabelling the first linear order to the identity $1 < \cdots < n$, $a_n = n! b_n$ counts pairs $(\pi, Q)$ where $\pi \in \Sn$ and $Q$ is a transitive orientation of the inversion graph $G_\pi$. Every strong module of $G_\pi$ is a consecutive interval in both $1, \dots, n$ and $\pi$, so the strong-module tree is a plane tree whose leaf order fixes all labels automatically—eliminating any multinomial vertex-partition factor. Each internal node of arity $k$ contributes at most $3 k!$ local quotient/orientation choices, and factorial convexity $\prod (j_i + 1)! \le 2^{m-1}(n - m + 1)!$ collapses the Lagrange-inversion sum to $\sum (12 n)^r / (r!)^2 \le \exp(4\sqrt{3n})$, giving $b_n^{1/n} \to 1$.
+
+Section~\ref{sec:count} establishes the exact counting identities, the lower bound $b_n \ge 3 - 3/n!$, and the three-color bijection. Section~\ref{sec:modular} states Gallai's modular decomposition and constructs the injective plane-tree encoding (Lemma~\ref{lem:trees}). Section~\ref{sec:trees} proves the factorial-tree Lagrange bound (Lemma~\ref{lem:bound}) and Theorem~\ref{thm:main}. Section~\ref{sec:audit} discusses the insertion-quadruple barrier, exact enumerations through $n = 9$, and open questions.
+
+\section{Exact counting reduction and three-color identity}\label{sec:count}
+
+For a labelled two-dimensional order $P$ on $[n]$, let $R(P)$ be the number of ordered pairs $(L_1, L_2)$ of linear orders whose intersection is $P$. For $\pi \in \Sn$, let $P_\pi$ be the intersection of the natural order $1 < \cdots < n$ with the linear order having rank vector $\pi$, and let $G_\pi$ be its inversion graph (the incomparability graph of $P_\pi$, with edge $ij$ whenever $i < j$ and $\pi_i > \pi_j$).
+
+\begin{lemma}[Exact second-moment and orientation reduction]\label{lem:count}
+For every $n \ge 0$,
+\begin{equation}\label{eq:identity}
+p_n = \frac{\sum_P R(P)^2}{(n!)^4}, \qquad b_n = \frac{1}{n!} \sum_{\pi \in \Sn} R(P_\pi),
+\end{equation}
+where the first sum runs over all labelled two-dimensional orders $P$ on $[n]$. Furthermore, $R(P)$ equals the number of transitive orientations of the incomparability graph of $P$.
+\end{lemma}
+
+\begin{proof}
+Each of the $(n!)^2$ ordered pairs $(L_1, L_2)$ is equally likely, so $P$ occurs with probability $R(P)/(n!)^2$, giving $p_n = \sum_P R(P)^2 / (n!)^4$. Rewriting $\sum_P R(P)^2 = \sum_{(L_1, L_2)} R(L_1 \cap L_2)$ and relabelling by $L_1$ leaves a uniform rank permutation $\pi \in \Sn$ for $L_2$, giving $b_n = (n!)^{-1} \sum_{\pi \in \Sn} R(P_\pi)$.
+
+Given a realizer $(L_1, L_2)$ of $P$, orient every incomparable pair $\{x, y\}$ as $x \to y$ when $x <_{L_1} y$ (equivalently $y <_{L_2} x$). If $x \to y$ and $y \to z$, then $x <_{L_1} z$ and $z <_{L_2} x$, so $x \to z$ and this orientation $Q$ is transitive. Conversely, given a transitive orientation $Q$ of the incomparability graph, both $P \cup Q$ and $P \cup Q^{\mathrm{op}}$ are tournaments with no directed triangle (any directed $3$-cycle has two consecutive edges in $P$ or two in $Q$, contradicting transitivity), hence are linear orders intersecting in $P$. These maps are mutually inverse.
+\end{proof}
+
+\begin{proposition}[Elementary lower bound]\label{prop:lower}
+We have $b_0 = b_1 = 1$, and $b_n \ge 3 - 3 / n!$ for every $n \ge 2$.
+\end{proposition}
+
+\begin{proof}
+The antichain has $R(P) = n!$ (every linear order paired with its reverse), contributing $1$ to $b_n$. There are $n!$ chains, each with $R(P) = 1$, and every non-chain has $R(P) \ge 2$ (swapping its two distinct linear orders). For $n \ge 2$, the antichain is not a chain, and $\sum_P R(P) = (n!)^2$ gives
+\[
+\sum_P R(P)^2 \ge 2\bigl((n!)^2 - n!\bigr) + n! + \bigl((n!)^2 - 2 n!\bigr) = 3(n!)^2 - 3 n!.
+\]
+Dividing by $(n!)^2$ yields $b_n \ge 3 - 3/n!$.
+\end{proof}
+
+\begin{proposition}[Three-color transitive-array bijection]\label{prop:color}
+For every $n \ge 1$, the integer $a_n = n!\, b_n$ equals the number of colorings $c : \binom{[n]}{2} \to \{1, 2, 3\}$ satisfying
+\begin{equation}\label{eq:color}
+c(i, k) \in \bigl\{c(i, j),\, c(j, k)\bigr\} \qquad \text{for all } 1 \le i < j < k \le n.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Given a coincident quadruple $(L_1, L_2, L_3, L_4)$ with $L_1 \cap L_2 = L_3 \cap L_4$, reversing $L_3$ and $L_4$ produces a quadruple of linear orders $(L_1, L_2, L_3^{\mathrm{op}}, L_4^{\mathrm{op}})$ that is \emph{balanced}: for every pair $\{i, j\}$, exactly two of the four orders place $i$ before $j$. Conversely, balance forces $L_1 \cap L_2 = L_3 \cap L_4$. Fixing $L_1$ to be the natural order $1 < \cdots < n$ divides the count $n! a_n$ by $n!$. For each $i < j$, exactly one of $(L_2, L_3^{\mathrm{op}}, L_4^{\mathrm{op}})$ places $i$ before $j$; denote its index by $c(i, j) \in \{1, 2, 3\}$. Each of these three tournaments is transitive if and only if no triple $i < j < k$ has sign pattern $(+, +, -)$ or $(- , -, +)$ on $(ij, jk, ik)$, which is equivalent to~\eqref{eq:color}.
+\end{proof}
+
+\section{Modular decomposition and plane-tree encoding}\label{sec:modular}
+
+A \emph{module} of a graph $G$ is a nonempty vertex subset $M$ such that every vertex outside $M$ is adjacent either to all of $M$ or to none of $M$. A module is \emph{strong} if it overlaps no other module. The strong modules form a rooted containment tree with $V(G)$ at the root and singletons at the leaves; contracting the children of an internal node produces its \emph{quotient graph}, which is \emph{prime} if it has no nontrivial modules.
+
+\begin{fact}[Gallai modular decomposition~\cite{Gallai1967,MRS2024}]\label{fact:gallai}
+At every internal node of the strong-module tree of a finite graph, the quotient graph is empty, complete, or prime. For a comparability graph, all transitive orientations are obtained uniquely by choosing a transitive orientation independently at each internal quotient and expanding children: an empty quotient has $1$ orientation, a complete quotient on $k$ vertices has $k!$, and a prime quotient has $2$. For a permutation graph represented by two linear orders, every strong module is a consecutive interval in both orders~\cite[Section~2 and Proposition~4]{MRS2024}.
+\end{fact}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_modular_tree_realizers.pdf}
+\caption{Canonical modular trees and per-poset weights. (a) Strong-module tree of the inversion graph of $(2, 3, 9, 8, 7, 1, 4, 5, 6)$ (prime root $2413$, children of sizes $2, 3, 1, 3$, giving $R = 12$). (b) Nine-element antichain (single parallel node, $R = 9!$). (c) Exact squared weights $w(P) = (R(P)/9!)^2$ for parallel unions of $k$ nonempty chains on $9$ vertices ($1 \le k \le 9$, $R = k!$).}
+\label{fig:tree}
+\end{figure}
+
+Figure~\ref{fig:tree} illustrates the strong-module tree and local realizer factors.
+
+\begin{lemma}[Weighted plane-tree majorant]\label{lem:trees}
+For every $n \ge 1$, $a_n \le W_n$, where the formal power series $T(x) = \sum_{n \ge 1} W_n x^n$ satisfies
+\begin{equation}\label{eq:T}
+T(x) = x + \sum_{k \ge 2} 3 k!\, T(x)^k.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:count}, $a_n$ counts pairs $(\pi, Q)$ with $\pi \in \Sn$ and $Q$ a transitive orientation of $G_\pi$. By Fact~\ref{fact:gallai}, every strong module of $G_\pi$ is a consecutive interval in both the natural order $1 < \cdots < n$ and $\pi$. Ordering the children of each internal node by their natural-order positions turns the strong-module tree into a plane tree with $n$ leaves and internal arities $k \ge 2$.
+
+At each internal node of arity $k \ge 2$, record the quotient rank permutation in $\mathfrak{S}_k$ induced by $\pi$ together with the quotient transitive orientation induced by $Q$. Exactly $1$ permutation gives an empty quotient ($1$ orientation), exactly $1$ gives a complete quotient ($k!$ orientations), and among the remaining at most $k! - 2$ permutations, every prime quotient has $2$ orientations. Hence the number of valid local records at arity $k \ge 2$ is at most
+\[
+1 + k! + 2(k! - 2) \le 3 k!,
+\]
+which holds for $k = 2$ as well (where no prime quotient exists).
+
+This plane-tree record determines $(\pi, Q)$ injectively: the leaf order fixes the natural labels $1, \dots, n$ without any label-partition multiplicity, the quotient permutations recursively reconstruct $\pi$ by inflation, and the quotient orientations recursively reconstruct $Q$. Allowing arbitrary plane trees with up to $3k!$ local labels at each internal node of arity $k \ge 2$ yields the majorant $a_n \le W_n$ defined by~\eqref{eq:T}.
+\end{proof}
+
+\section{Explicit factorial-tree bound and proof of Theorem~\ref{thm:main}}\label{sec:trees}
+
+\begin{lemma}[Factorial composition bound]\label{lem:factorials}
+For all integers $m \ge 1$ and $j_1, \dots, j_m \ge 1$ with $j_1 + \cdots + j_m = n - 1$,
+\[
+\prod_{i = 1}^m (j_i + 1)! \le 2^{m - 1} (n - m + 1)!.
+\]
+\end{lemma}
+
+\begin{proof}
+Whenever $1 \le u \le v$, replacing $(u, v)$ by $(u - 1, v + 1)$ multiplies $(u + 1)!(v + 1)!$ by $(v + 2)/(u + 1) \ge 1$. Iterating until $u = 1$ yields $(u + 1)!(v + 1)! \le 2 (u + v)!$. Applying this transfer repeatedly reduces any composition of $n - 1$ into $m$ positive parts to $m - 1$ parts equal to $1$ and one part equal to $n - m$, giving product $2^{m - 1} (n - m + 1)!$.
+\end{proof}
+
+\begin{lemma}[Subexponential majorant for $W_n / n!$]\label{lem:bound}
+For every integer $n \ge 2$,
+\[
+\frac{W_n}{n!} \le 6 \exp(4\sqrt{3n}).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $H(t) = \sum_{j \ge 1} 3(j + 1)!\, t^j$ as a formal power series, so~\eqref{eq:T} reads $T(x) = x / (1 - H(T(x)))$. By formal Lagrange inversion,
+\[
+W_n = \frac{1}{n} [t^{n - 1}] (1 - H(t))^{-n} = \frac{1}{n} \sum_{m = 1}^{n - 1} \binom{n + m - 1}{m} 3^m \sum_{\substack{j_1 + \cdots + j_m = n - 1 \\ j_i \ge 1}} \prod_{i = 1}^m (j_i + 1)!.
+\]
+There are $\binom{n - 2}{m - 1}$ compositions in the inner sum. Applying Lemma~\ref{lem:factorials} together with $\binom{n + m - 1}{m} \le (2n)^m / m!$ and
+\[
+\frac{\binom{n - 2}{m - 1} (n - m + 1)!}{n!} = \frac{(n - m + 1)(n - m)}{n(n - 1)(m - 1)!} \le \frac{1}{(m - 1)!} \qquad (1 \le m \le n - 1)
+\]
+gives
+\[
+\frac{W_n}{n!} \le \frac{1}{2n} \sum_{m = 1}^{n - 1} \frac{(12 n)^m}{m!\,(m - 1)!} = 6 \sum_{r = 0}^{n - 2} \frac{(12 n)^r}{(r + 1)(r!)^2} \le 6 \sum_{r \ge 0} \frac{(12 n)^r}{(r!)^2}.
+\]
+Because the terms of $\sum_{r \ge 0} (12 n)^r / (r!)^2$ are the diagonal terms of $\bigl(\sum_{r \ge 0} (\sqrt{12 n})^r / r!\bigr)^2 = \exp(2\sqrt{12 n}) = \exp(4\sqrt{3n})$ and all off-diagonal terms are nonnegative, $W_n / n! \le 6 \exp(4\sqrt{3n})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:count}, $b_n = a_n / n!$. For $n = 1$, $b_1 = 1 \le 6 \exp(4\sqrt{3})$; for $n \ge 2$, Lemmas~\ref{lem:trees} and~\ref{lem:bound} give $b_n \le W_n / n! \le 6 \exp(4\sqrt{3n})$, while Proposition~\ref{prop:lower} gives $b_n \ge 1$. Taking $n$-th roots yields $0 \le (\log b_n)/n \le (\log 6)/n + 4\sqrt{3/n} \to 0$, so $b_n^{1/n} \to 1$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_exact_coincidence_root_rate.pdf}
+\caption{Exact root rates and proved upper envelope. (a) Exact algebraic values $b_n^{1/n} = (a_n / n!)^{1/n}$ for $1 \le n \le 9$ ($b_9^{1/9} \approx 1.38045$) alongside the tree-majorant root $(W_n / n!)^{1/n}$. (b) Proved upper envelope $\exp((\log 6)/n + 4\sqrt{3/n})$ converging to $\beta = 1$.}
+\label{fig:rate}
+\end{figure}
+
+\section{Insertion barrier, exact enumerations, and open questions}\label{sec:audit}
+
+Why does a naive step-by-step vertex-insertion induction fail to prove $\beta = 1$? The following exact count shows that balanced quadruples admit $\sim 2 n^2$ legal insertions, preventing any universal one-step factor $(1 + o(1)) n^2$.
+
+\begin{proposition}[Balanced-quadruple insertion count]\label{prop:cuts}
+For any linear order $L$ on $[n]$ and its reverse $L^*$, the number of quadruples of initial segments of $(L, L, L^*, L^*)$ containing every element of $[n]$ exactly twice equals $(n + 1)(2n + 1)$ for all $n \ge 0$.
+\end{proposition}
+
+\begin{proof}
+Let $a, b \in \{0, \dots, n\}$ be the first two cut lengths and $c, d$ the reverse cut lengths. If $a = b$, balance forces $c = d = n - a$ ($n + 1$ choices). If $a \ne b$ with ordered values $u < v$, balance forces $\{c, d\} = \{n - v, n - u\}$, giving $4$ assignments for each of $\binom{n + 1}{2}$ pairs. Thus the total is $(n + 1) + 4 \binom{n + 1}{2} = (n + 1)(2n + 1)$.
+\end{proof}
+
+The companion scripts (\texttt{explore.py}, \texttt{audit.py}, \texttt{tree\_checks.py}, and \texttt{independent\_audit.py}) recompute the exact integer values of $a_n$ and $b_n = a_n / n!$ for $0 \le n \le 9$ (Table~\ref{tab:exact}, matching~\cite[Section~3.3, Table~1]{BGL2026}), verify all $(n!)^2$ coordinate-order pairs for $0 \le n \le 5$ (15018 pairs), test all 873 rank permutations for $1 \le n \le 6$ by direct forced-second-order transitivity without assuming modular decomposition (7582 exact $(\pi, Q)$ reconstructions), verify all 1225 normalized Lagrange terms term-by-term for $2 \le n \le 50$, verify the tree majorant through $n = 100$, and compute the full realizer histograms $C_n(r) = n! H_n(r) / r$ for $6 \le n \le 9$ (Figures~\ref{fig:rate}--\ref{fig:distribution}).
+
+\begin{table}[tbp]
+\centering
+\small
+\caption{Exact coincidence counts $a_n = (n!)^3 p_n$ and ratios $b_n = (n!)^2 p_n$ for $0 \le n \le 9$.}
+\label{tab:exact}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$n$ & $a_n$ & $b_n = a_n / n!$ \\
+\midrule
+0 & 1 & 1 \\
+1 & 1 & 1 \\
+2 & 3 & $3/2$ \\
+3 & 15 & $5/2$ \\
+4 & 99 & $33/8$ \\
+5 & 771 & $257/40$ \\
+6 & 6693 & $2231/240$ \\
+7 & 62841 & $20947/1680$ \\
+8 & 627621 & $209207/13440$ \\
+9 & 6606069 & $2202023/120960$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_realizer_distribution_and_audit.pdf}
+\caption{Exact realizer distributions for $n \in \{6, 7, 8, 9\}$. (a) Labelled-poset fractions $C_n(R)/N_n$. (b) Squared-weight shares $R H_n(R)/a_n$ (the antichain's share decreases from $10.76\%$ at $n = 6$ to $5.49\%$ at $n = 9$). (c) Scope reconciliation of exact enumeration and modular-tree audits.}
+\label{fig:distribution}
+\end{figure}
+
+Several natural questions remain open beyond Theorem~\ref{thm:main}:
+\begin{enumerate}
+\item \emph{Precise asymptotic of $b_n$.} Theorem~\ref{thm:main} shows $b_n = \exp(O(\sqrt{n}))$ and Proposition~\ref{prop:lower} gives $b_n \ge 3 - 3/n!$. Does $b_n$ grow subexponentially (e.g., polynomially or as $\exp(\Theta(\sqrt{n}))$) or converge to a finite constant?
+\item \emph{Largest coincident suborder.} Determining the typical size of the largest common suborder of two independent random two-dimensional orders on $[n]$ (the overarching problem in~\cite{AB2001}) remains open.
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This paper builds directly on the problem formulation and prior bound of Aldous and Brightwell~\cite{AB2001}. It uses the classical modular-decomposition and orientation theory of Gallai~\cite{Gallai1967}, Trotter, Moore, and Sumner~\cite{TMS1976}, and Kelly~\cite{Kelly1985}, in the explicit form formulated by M\"unch, Rutter, and Stumpf~\cite{MRS2024}. It also notes Winkler's enumeration~\cite{Winkler1990} and the three-color transitive-coloring counts of Adin et al.~\cite{ABGLMR2025} and Berenstein, Greenstein, and Li~\cite{BGL2026}, explicitly distinguishing those prior results from the plane-tree encoding, explicit subexponential bound $6\exp(4\sqrt{3n})$, resolution of $\beta = 1$, and balanced-quadruple insertion count established here. Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/coincidence-random-two-dimensional-orders-exponential-rate}
+archive the LaTeX source files, vector figures, verification outputs, and all four Python verification scripts (\texttt{explore.py}, \texttt{audit.py}, \texttt{tree\_checks.py}, and \texttt{independent\_audit.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper builds on the prior work of the human mathematicians cited in the references (including \cite{AB2001,Gallai1967,MRS2024,BGL2026}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 6 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.1), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 4 Neon and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample searches on small and boundary cases (including the $b_n \ge 3 - 3/n!$ obstruction to $b_n \to 1$ and the $(n + 1)(2n + 1)$ balanced-quadruple insertion barrier), exact-arithmetic Python enumeration scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate strengthenings (such as $b_n \to 1$, uniform subexponential bounds on $R(P)$, or one-step insertion factors of constant $1$) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal PDFs and public preprints, noting explicitly where only publisher abstracts were consulted for background references~\cite{Winkler1990,ES1988}), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts using exact integer and rational arithmetic (tolerance $0$) across 15018 coordinate-order pair cases ($0 \le n \le 5$), 7582 direct $(\pi, Q)$ reconstruction cases across 873 rank permutations ($1 \le n \le 6$), exact coincidence counts through $n = 9$, all 1225 normalized Lagrange terms across $2 \le n \le 50$, and rational tree majorants through $n = 100$, re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, symbol table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\appendix
+
+\section{Table of symbols}\label{app:symbols}
+
+Table~\ref{tab:symbols} lists the main notation used throughout the paper and where each symbol is first introduced.
+
+\begin{table}[hbp]
+\centering
+\caption{Symbols used throughout the paper.}
+\label{tab:symbols}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.54\linewidth}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where defined \\
+\midrule
+$p_n, b_n, a_n, \beta$ & Coincidence probability, $(n!)^2 p_n$, $n!\, b_n$, exponential rate $\lim b_n^{1/n}$ & Section~\ref{sec:intro} \\
+$L_1, L_2, P, R(P)$ & Uniform linear orders, two-dimensional order, number of ordered realizers & Sections~\ref{sec:intro}--\ref{sec:count} \\
+$\Sn, \pi, P_\pi, G_\pi, Q$ & Symmetric group, rank permutation, order, inversion graph, transitive orientation & Section~\ref{sec:count} \\
+$c(i, j)$ & Three-color transitive array on $\binom{[n]}{2}$ & Proposition~\ref{prop:color} \\
+$W_n, T(x), H(t)$ & Weighted plane-tree count (weight $3k!$ at arity $k \ge 2$) and formal series & Sections~\ref{sec:modular}--\ref{sec:trees} \\
+$N_n, H_n(r), C_n(r)$ & Total labelled 2D orders, permutation histogram, poset count with $R = r$ & Sections~\ref{sec:intro}, \ref{sec:audit} \\
+$w(P), L^*$ & Per-poset weight $(R(P)/n!)^2$ and reversed linear order & Sections~\ref{sec:modular}, \ref{sec:audit} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{ABGLMR2025}
+R. M. Adin, A. Berenstein, J. Greenstein, J.-R. Li, A. Marmor, and Y. Roichman,
+\emph{Transitive and Gallai colorings of the complete graph},
+European J. Combin. 130 (2025), 104225, doi:10.1016/j.ejc.2025.104225.
+
+\bibitem{AB2001}
+D. Aldous and G. Brightwell,
+\emph{A problem concerning 2-dimensional random posets},
+Research notes, May 2001, Sections 0.5--0.6.
+
+\bibitem{BGL2026}
+A. Berenstein, J. Greenstein, and J.-R. Li,
+\emph{Monomial bialgebras},
+arXiv:2602.02342, 2026.
+
+\bibitem{ES1988}
+M. El-Zahar and N. W. Sauer,
+\emph{Asymptotic enumeration of two-dimensional posets},
+Order 5 (1988), 239--244, doi:10.1007/BF00354891.
+
+\bibitem{Gallai1967}
+T. Gallai,
+\emph{Transitiv orientierbare Graphen},
+Acta Math. Acad. Sci. Hungar. 18 (1967), 25--66.
+
+\bibitem{Kelly1985}
+D. Kelly,
+\emph{Comparability graphs},
+in: Graphs and Order, NATO ASI Ser. C 147, Reidel, 1985, 3--40, doi:10.1007/978-94-009-5315-4\_1.
+
+\bibitem{MRS2024}
+M. M\"unch, I. Rutter, and P. Stumpf,
+\emph{Partial and simultaneous transitive orientations via modular decompositions},
+Algorithmica 86 (2024), 1263--1292, doi:10.1007/s00453-023-01188-y.
+
+\bibitem{TMS1976}
+W. T. Trotter, Jr., J. I. Moore, Jr., and D. P. Sumner,
+\emph{The dimension of a comparability graph},
+Proc. Amer. Math. Soc. 60 (1976), 35--38.
+
+\bibitem{Winkler1990}
+P. Winkler,
+\emph{Random orders of dimension 2},
+Order 7 (1990), 329--339, doi:10.1007/BF00383197.
+
+\bibitem{MathBrainRepo}
+Y. Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit 44fc2652c52c,
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\emph{Math Brain},
+Zenodo, doi:10.5281/zenodo.24150837,
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y. Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit adfee1819ee9,
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
