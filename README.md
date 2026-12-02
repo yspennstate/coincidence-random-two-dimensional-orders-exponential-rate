@@ -1,6 +1,6 @@
 # Coincidence of random two-dimensional orders: the exponential rate is one
 
-**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics, The Hebrew University of Jerusalem)
+**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
 Let $p_n$ be the probability that two independently sampled random two-dimensional partial orders on $n$ labelled elements coincide. Answering Subproblem 4 of Aldous and Brightwell (2001), we prove
