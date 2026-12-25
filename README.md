@@ -1,5 +1,7 @@
 # Coincidence of random two-dimensional orders: the exponential rate is one
 
+Zenodo: [doi:10.5281/zenodo.24716514](https://doi.org/10.5281/zenodo.24716514) (all versions).
+
 **Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
