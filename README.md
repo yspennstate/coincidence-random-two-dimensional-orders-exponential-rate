@@ -10,7 +10,7 @@ $$\frac{1}{(n!)^2} \le p_n \le \frac{6 \exp(4\sqrt{3n})}{(n!)^2} \qquad (n \ge 1
 so $p_n = (1 + o(1))^n / (n!)^2$ and the exponential rate constant exists and equals $\beta = 1$. The proof combines Gallai's modular decomposition of permutation graphs with an injective plane-tree encoding and an explicit Lagrange-inversion bound for factorial-weighted trees.
 
 ## Repository Contents
-- `main.tex` / `main.pdf` — Complete manuscript with full proofs, vector figures, exact tables through $n = 9$, symbol table, and provenance-backed AI disclosure.
+- `main.tex` / [`main.pdf`](main.pdf) — Complete manuscript with full proofs, vector figures, exact tables through $n = 9$, symbol table, and provenance-backed AI disclosure.
 - `figures/` — Vector PDF figures (`fig1_modular_tree_realizers.pdf`, `fig2_exact_coincidence_root_rate.pdf`, `fig3_realizer_distribution_and_audit.pdf`).
 - `explore.py` — Exact enumeration of $a_n$ and realizer histograms through $n = 9$.
 - `audit.py` — Independent three-color transitive-array enumeration and balanced-quadruple cut count verification.
